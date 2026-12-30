@@ -159,6 +159,8 @@ select {
    トレーディングカード
    ========================================================= */
 .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+/* カードはどの行も同じ高さにそろえる(一番長いカードに合わせる)。説明は4行までにして、長くなりすぎないようにする */
+.works-grid:not(.is-list) { grid-auto-rows: 1fr; }
 
 .card {
   position: relative; display: flex; flex-direction: column;
@@ -218,6 +220,7 @@ select {
   color: var(--c-dark); background: var(--c-tint); border: 1px solid var(--c);
 }
 .card-desc { margin: 0; font-size: .85rem; color: var(--ink-2); line-height: 1.65; flex: 1; }
+.works-grid:not(.is-list) .card-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; align-self: stretch; }
 .tech { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
 .tech li { font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 5px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-2); }
 .card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 4px 2px; }

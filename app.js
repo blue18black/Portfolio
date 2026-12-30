@@ -157,11 +157,26 @@
     grid.classList.toggle("is-list", state.view === "list");
     grid.replaceChildren(...rest.map((w) => card(w, false)));
     $("#empty").hidden = rest.length > 0;
+    fitRows();
 
     $("#count").textContent = !filtering
       ? `全 ${works.length} 枚`
       : `${state.category}${state.sub === "all" ? "" : "・" + state.sub}：${rest.length} 枚`;
   }
+
+  // カードの高さを、絞り込みを変えても同じにする。これまでに出した中で一番背の高いカードに合わせる
+  // (枚数が少ない絞り込みだけ低くなるのを防ぐ)。列の幅が変わると高さも変わるので、そのときは測り直す
+  let tallest = 0, tallWidth = 0;
+  function fitRows() {
+    const grid = $("#worksGrid");
+    if (state.view === "list") { grid.style.gridAutoRows = ""; return; }
+    if (grid.clientWidth !== tallWidth) { tallWidth = grid.clientWidth; tallest = 0; }
+    grid.style.gridAutoRows = "";
+    for (const c of grid.children) tallest = Math.max(tallest, c.offsetHeight);
+    if (tallest) grid.style.gridAutoRows = `minmax(${tallest}px, auto)`;
+  }
+  addEventListener("resize", () => { tallWidth = 0; fitRows(); });
+  document.fonts?.ready.then(() => { tallWidth = 0; fitRows(); });
 
   function card(w, big) {
     const c = w.cat;
@@ -244,14 +259,25 @@
     viewer.addEventListener("click", () => viewer.close());
     viewer.addEventListener("close", () => { vImg.removeAttribute("src"); });
 
+    // 絞り込みを変えても、ボタンが画面の同じ場所にとどまるようにする。
+    // 枚数が少ないとページが短くなり、ブラウザが画面を上へ戻してしまうので、そのぶんの高さを作品一覧に残す
+    const worksSec = $("#works"), toolbar = $(".toolbar");
+    const keepPlace = (fn) => {
+      const top = toolbar.getBoundingClientRect().top, bottom = scrollY + innerHeight;
+      worksSec.style.minHeight = "";
+      fn();
+      const lack = bottom - document.documentElement.scrollHeight;
+      if (lack > 0) worksSec.style.minHeight = worksSec.offsetHeight + lack + "px";
+      scrollTo({ top: scrollY + toolbar.getBoundingClientRect().top - top, behavior: "instant" });
+    };
+
     $("#filters").addEventListener("click", (e) => {
       const b = e.target.closest(".filter");
       if (!b) return;
       state.category = b.dataset.cat;
       state.sub = "all";
       document.querySelectorAll("#filters .filter").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      renderSubFilters();
-      renderWorks();
+      keepPlace(() => { renderSubFilters(); renderWorks(); });
     });
 
     $("#subFilters").addEventListener("click", (e) => {
@@ -259,12 +285,12 @@
       if (!b) return;
       state.sub = b.dataset.sub;
       document.querySelectorAll("#subFilters .filter").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      renderWorks();
+      keepPlace(renderWorks);
     });
 
     const sortSel = $("#sort");
     sortSel.value = state.sort;
-    sortSel.addEventListener("change", () => { state.sort = sortSel.value; renderWorks(); });
+    sortSel.addEventListener("change", () => { state.sort = sortSel.value; keepPlace(renderWorks); });
 
     const viewBtns = document.querySelectorAll(".view-toggle button");
     const syncView = () => viewBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
@@ -273,7 +299,7 @@
       state.view = b.dataset.view;
       try { localStorage.setItem(VIEW_KEY, state.view); } catch (_) {}
       syncView();
-      renderWorks();
+      keepPlace(renderWorks);
     }));
   }
 })();
