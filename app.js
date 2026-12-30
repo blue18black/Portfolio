@@ -81,13 +81,13 @@
     if (p.github) $("#pGithub").href = p.github;
     $("#pSkills").replaceChildren(...(p.skills || []).map((t) => h("li", { text: t })));
 
+    // CARDS は全作品、PLAYABLE は制作中を除いた数
     const released = works.filter((w) => !w.soon).length;
-    const playable = works.filter((w) => w.pages || w.cloudflare || w.render).length;
     const latest = works.map((w) => w.updated || "").sort().pop() || "";
     const stat = (label, value, unit) => h("div", {}, [h("dt", { text: label }), h("dd", {}, [String(value), unit ? h("small", { text: unit }) : null])]);
     $("#pStats").replaceChildren(
-      stat("CARDS", released, "作品"),
-      stat("PLAYABLE", playable, "本"),
+      stat("CARDS", works.length, "作品"),
+      stat("PLAYABLE", released, "本"),
       stat("LAST UPDATE", latest ? latest.slice(0, 7).replace("-", ".") : "—"),
     );
   }
