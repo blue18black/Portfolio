@@ -53,14 +53,6 @@
       "tint": "#f0ebfd"
     },
     {
-      "id": "研究",
-      "en": "LAB",
-      "mark": "⚗",
-      "color": "#2f9e5b",
-      "dark": "#1b7240",
-      "tint": "#e7f6ed"
-    },
-    {
       "id": "ツール",
       "en": "TOOL",
       "mark": "✦",
@@ -69,7 +61,7 @@
       "tint": "#fdf3e3"
     }
   ],
-  "_works_help": "1作品 = 1オブジェクト。pages は GitHub Pages、cloudflare は Cloudflare の公開URL、github はリポジトリ（無いものは空欄）。image に画面写真のパスかURLを入れると表示されます（空欄ならプレースホルダー）。featured: true でトップに大きく表示。priority は 1〜5（5が一番上、0は未設定）。level は完成度 1〜4。status: \"coming-soon\" で制作中扱い。",
+  "_works_help": "1作品 = 1オブジェクト。pages は GitHub Pages、cloudflare は Cloudflare の公開URL、render は Render の公開URL、github はリポジトリ（無いものは空欄）。image に画面写真のパスかURLを入れると表示されます（空欄ならプレースホルダー）。featured: true でトップに大きく表示。priority は 1〜5（5が一番上、0は未設定）。level は完成度 1〜4。status: \"coming-soon\" で制作中扱い。",
   "works": [
     {
       "repo": "Othello",
@@ -174,7 +166,7 @@
     {
       "repo": "Electrode-SEM-Picture-Composer",
       "title": "Electrode-SEM-Picture-Composer",
-      "category": "研究",
+      "category": "ツール",
       "description": "電極写真へのCh割り当て・SEM画像の整理・Picture作成の3ステップで実験結果をまとめる研究用ツール（電極の自動検出あり）。",
       "tech": [
         "JavaScript",
@@ -240,6 +232,7 @@
       ],
       "pages": "",
       "cloudflare": "",
+      "render": "https://lyrics-quiz-rlff.onrender.com/",
       "github": "https://github.com/blue18black/lyrics-quiz",
       "image": "images/works/lyrics-quiz.jpg",
       "featured": false,
@@ -259,6 +252,7 @@
       ],
       "pages": "",
       "cloudflare": "",
+      "render": "https://introdon-4e2t.onrender.com/",
       "github": "https://github.com/blue18black/introdon",
       "image": "images/works/introdon.jpg",
       "featured": false,
@@ -690,7 +684,7 @@
     {
       "repo": "Weighing-Dilution",
       "title": "秤量＆希釈計算機",
-      "category": "研究",
+      "category": "ツール",
       "description": "試薬の秤量・希釈・共存成分補正の計算と分子量辞書を備えた試薬調製計算機。",
       "tech": [
         "HTML/CSS/JS"

@@ -81,7 +81,7 @@
     $("#pSkills").replaceChildren(...(p.skills || []).map((t) => h("li", { text: t })));
 
     const released = works.filter((w) => !w.soon).length;
-    const playable = works.filter((w) => w.pages || w.cloudflare).length;
+    const playable = works.filter((w) => w.pages || w.cloudflare || w.render).length;
     const latest = works.map((w) => w.updated || "").sort().pop() || "";
     const stat = (label, value, unit) => h("div", {}, [h("dt", { text: label }), h("dd", {}, [String(value), unit ? h("small", { text: unit }) : null])]);
     $("#pStats").replaceChildren(
@@ -179,11 +179,12 @@
           ]),
     ]);
 
-    // リンクは「GitHub Pages」「Cloudflare」「リポジトリ」の3種類。あるものだけ出す
+    // リンクは「GitHub Pages」「Cloudflare」「Render」「リポジトリ」の4種類。あるものだけ出す
     const link = (cls, href, label, what) => h("a", { class: "btn " + cls, href, target: "_blank", rel: "noopener", "aria-label": `${w.title} の${what}（新しいタブ）` }, label);
     const deploys = [
       w.pages ? link("btn-play", w.pages, "▶ GitHub Pages", "GitHub Pages 版") : null,
       w.cloudflare ? link("btn-play btn-cf", w.cloudflare, "▶ Cloudflare", "Cloudflare 版") : null,
+      w.render ? link("btn-play", w.render, "▶ Render", "Render 版") : null,
     ].filter(Boolean);
     const actions = h("div", { class: "card-actions" + (deploys.length > 1 ? " has-2" : "") }, [
       ...deploys,
@@ -219,6 +220,7 @@
       h("span", { class: "o-links" }, [
         o.pages ? h("a", { href: o.pages, target: "_blank", rel: "noopener", text: "GitHub Pages ↗" }) : null,
         o.cloudflare ? h("a", { href: o.cloudflare, target: "_blank", rel: "noopener", text: "Cloudflare ↗" }) : null,
+        o.render ? h("a", { href: o.render, target: "_blank", rel: "noopener", text: "Render ↗" }) : null,
         o.github ? h("a", { href: o.github, target: "_blank", rel: "noopener", text: "リポジトリ ↗" }) : null,
       ]),
     ])));

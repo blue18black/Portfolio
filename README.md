@@ -35,8 +35,8 @@ GitHub Pages でそのまま動く静的サイトで、ビルドは不要です�
   "featured": false, "priority": 0, "level": 3, "updated": "2026-12-30" }
 ```
 
-- `pages`・`cloudflare`・`github`：GitHub Pages の公開ページ、Cloudflare の公開ページ、リポジトリ。無いものは空欄にすると、そのボタンは出ない
-- `category`：`categories` にある名前（ゲーム / 推し活 / 学習 / AI / 研究 / ツール）。新しいカテゴリは `categories` に色ごと追加する
+- `pages`・`cloudflare`・`render`・`github`：GitHub Pages の公開ページ、Cloudflare の公開ページ、Render の公開ページ、リポジトリ。無いものは空欄にすると、そのボタンは出ない
+- `category`：`categories` にある名前（ゲーム / 推し活 / 学習 / AI / ツール）。新しいカテゴリは `categories` に色ごと追加する
 - `image`：カードの絵。作品側の `images/share.jpg` の URL か、`images/works/` に置いた画像のパス。空欄ならプレースホルダーが表示される
 - `featured`：`true` にすると上の「注目のカード」に大きく表示される
 - `priority`：1〜5（5が一番上）。0 は未設定
