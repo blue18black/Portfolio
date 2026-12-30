@@ -1,0 +1,997 @@
+{
+  "profile": {
+    "name": "blue18black",
+    "role": "Web・クラウド系エンジニア志望",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Python",
+      "機械学習",
+      "GitHub Pages",
+      "GitHub Actions"
+    ],
+    "github": "https://github.com/blue18black"
+  },
+  "categories": [
+    {
+      "id": "ゲーム",
+      "en": "GAME",
+      "mark": "◆",
+      "color": "#e5484d",
+      "dark": "#b4232a",
+      "tint": "#fdeeee"
+    },
+    {
+      "id": "推し活",
+      "en": "OSHI",
+      "mark": "♥",
+      "color": "#e93d82",
+      "dark": "#b81c5e",
+      "tint": "#fdeaf2",
+      "subs": [
+        "ハロプロ",
+        "とき宣",
+        "えびちゅう",
+        "その他"
+      ]
+    },
+    {
+      "id": "学習",
+      "en": "STUDY",
+      "mark": "✎",
+      "color": "#2f7fe0",
+      "dark": "#1b5aa8",
+      "tint": "#e9f2fd"
+    },
+    {
+      "id": "AI",
+      "en": "AI",
+      "mark": "◎",
+      "color": "#7c5cdb",
+      "dark": "#5536b0",
+      "tint": "#f0ebfd"
+    },
+    {
+      "id": "研究",
+      "en": "LAB",
+      "mark": "⚗",
+      "color": "#2f9e5b",
+      "dark": "#1b7240",
+      "tint": "#e7f6ed"
+    },
+    {
+      "id": "ツール",
+      "en": "TOOL",
+      "mark": "✦",
+      "color": "#e8890c",
+      "dark": "#a35c00",
+      "tint": "#fdf3e3"
+    }
+  ],
+  "_works_help": "1作品 = 1オブジェクト。pages は GitHub Pages、cloudflare は Cloudflare の公開URL、github はリポジトリ（無いものは空欄）。image に画面写真のパスかURLを入れると表示されます（空欄ならプレースホルダー）。featured: true でトップに大きく表示。priority は 1〜5（5が一番上、0は未設定）。level は完成度 1〜4。status: \"coming-soon\" で制作中扱い。",
+  "works": [
+    {
+      "repo": "Othello",
+      "title": "リバーシ — AI と対戦",
+      "category": "ゲーム",
+      "description": "自己対局で学習した AI と、3Dの盤で対戦できるリバーシ。強さは5段階。AIはPython（PyTorch）でAlphaZero方式で学習させ、ブラウザではWebAssemblyで動かしています。",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "AlphaZero",
+        "AssemblyScript",
+        "WebAssembly",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Othello/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Othello",
+      "image": "https://blue18black.github.io/Othello/images/share.jpg",
+      "featured": true,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-30"
+    },
+    {
+      "repo": "Soken-Dash",
+      "title": "蒼剣ダッシュ",
+      "category": "ゲーム",
+      "description": "光る剣を持つ青い剣士が駆け抜ける、横スクロール・ランゲーム。",
+      "tech": [
+        "JavaScript",
+        "Canvas",
+        "Node.js"
+      ],
+      "pages": "https://blue18black.github.io/Soken-Dash/",
+      "cloudflare": "https://soken-dash.pages.dev/",
+      "github": "https://github.com/blue18black/Soken-Dash",
+      "image": "https://soken-dash.pages.dev/assets/app/card.jpg",
+      "featured": true,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "helloproject-Jigsaw-puzzle",
+      "title": "ハロプロ ジャケ写パズル",
+      "category": "推し活",
+      "sub": "ハロプロ",
+      "description": "ハロプロのジャケ写で遊べる非公式ジグソーパズルで、ピース数・難易度を選べ、ジャケ写一覧は公式サイトから毎日自動更新される。",
+      "tech": [
+        "JavaScript",
+        "Canvas",
+        "GitHub Actions"
+      ],
+      "pages": "https://blue18black.github.io/helloproject-Jigsaw-puzzle/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/helloproject-Jigsaw-puzzle",
+      "image": "images/works/helloproject-Jigsaw-puzzle.jpg",
+      "featured": true,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-25"
+    },
+    {
+      "repo": "tenji-online",
+      "title": "点字オンライン",
+      "category": "学習",
+      "description": "日本語点字を学ぶクイズアプリで、ひとりで練習（5モード）とルームコードでのオンライン対戦（Firebase）ができる。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Firebase"
+      ],
+      "pages": "https://blue18black.github.io/tenji-online/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/tenji-online",
+      "image": "images/works/tenji-online.jpg",
+      "featured": true,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-06-28"
+    },
+    {
+      "repo": "Tic-Tac-Toe",
+      "title": "まるばつ — 最強 AI と対戦",
+      "category": "ゲーム",
+      "description": "自己対局で学習した AI と、3Dの盤で対戦できるまるばつ。強さは5段階。AIはPython（PyTorch）でAlphaZero方式で学習させ、終局でない全4,520局面で最善手を選べることを完全読みで確かめています。",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "AlphaZero",
+        "JavaScript",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Tic-Tac-Toe/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Tic-Tac-Toe",
+      "image": "https://blue18black.github.io/Tic-Tac-Toe/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-30"
+    },
+    {
+      "repo": "Electrode-SEM-Picture-Composer",
+      "title": "Electrode-SEM-Picture-Composer",
+      "category": "研究",
+      "description": "電極写真へのCh割り当て・SEM画像の整理・Picture作成の3ステップで実験結果をまとめる研究用ツール（電極の自動検出あり）。",
+      "tech": [
+        "JavaScript",
+        "Canvas",
+        "SheetJS",
+        "jsPDF"
+      ],
+      "pages": "https://blue18black.github.io/Electrode-SEM-Picture-Composer/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Electrode-SEM-Picture-Composer",
+      "image": "images/works/Electrode-SEM-Picture-Composer.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-07"
+    },
+    {
+      "repo": "calculator-for-pc",
+      "title": "PC電卓",
+      "category": "ツール",
+      "description": "キーボード操作と計算履歴に対応したPC向けのブラウザ電卓。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/calculator-for-pc",
+      "image": "images/works/calculator-for-pc.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-11-09"
+    },
+    {
+      "repo": "penlight",
+      "title": "メンカラチェンジ!",
+      "category": "推し活",
+      "sub": "その他",
+      "description": "暗いステージに次々登場するアイドルの衣装色（メンカラ）に、ペンライトの色を素早く合わせる早替えゲーム。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/penlight/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/penlight",
+      "image": "images/works/penlight.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "lyrics-quiz",
+      "title": "歌詞クイズ",
+      "category": "ゲーム",
+      "description": "アーティスト名を入れると、歌詞の一部から曲名を当てるクイズを出題するFlask製のWebアプリ。",
+      "tech": [
+        "Python",
+        "Flask",
+        "ytmusicapi",
+        "Deezer API"
+      ],
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/lyrics-quiz",
+      "image": "images/works/lyrics-quiz.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-11-23"
+    },
+    {
+      "repo": "introdon",
+      "title": "イントロドン",
+      "category": "ゲーム",
+      "description": "アーティストの曲のイントロを0.5〜3秒だけ聞いて曲名を当てる、イントロクイズのFlask製Webアプリ。",
+      "tech": [
+        "Python",
+        "Flask",
+        "JavaScript"
+      ],
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/introdon",
+      "image": "images/works/introdon.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-08-07"
+    },
+    {
+      "repo": "kensho",
+      "title": "県章クイズ",
+      "category": "学習",
+      "description": "表示された県章の画像から都道府県名を4択で当てるクイズ。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/kensho/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/kensho",
+      "image": "images/works/kensho.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-07-10"
+    },
+    {
+      "repo": "connect-4",
+      "title": "立体四目並べ",
+      "category": "推し活",
+      "sub": "とき宣",
+      "description": "ジャケ写のCDを落として、先に4つ並べたら勝ち。本物の盤のような3D。1人でも2人でも。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/connect-4/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/connect-4",
+      "image": "https://blue18black.github.io/connect-4/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "slide-puzzle",
+      "title": "スライドパズル",
+      "category": "推し活",
+      "sub": "とき宣",
+      "description": "ジャケ写をバラバラにして、すべらせて元にもどすパズル。3×3から5×5まで。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/slide-puzzle/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/slide-puzzle",
+      "image": "https://blue18black.github.io/slide-puzzle/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "Zodiac-sign",
+      "title": "星座",
+      "category": "学習",
+      "description": "誕生日から星座を当てるゲーム。答えると、本物の星空で星座の線がつながります。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Zodiac-sign/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Zodiac-sign",
+      "image": "https://blue18black.github.io/Zodiac-sign/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "CD-otoshi",
+      "title": "CD落とし",
+      "category": "推し活",
+      "sub": "ハロプロ",
+      "description": "好きなジャケ写のCDを引っぱって弾き、相手を机から落とす対戦ゲーム。1人でも2人でも。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Canvas",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/CD-otoshi/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/CD-otoshi",
+      "image": "https://blue18black.github.io/CD-otoshi/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 1,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "country",
+      "title": "国勉強ゲーム",
+      "category": "学習",
+      "description": "3Dの地球儀で、196の国の国旗・首都・場所を当てるクイズ。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/country/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/country",
+      "image": "https://blue18black.github.io/country/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "concentration",
+      "title": "ジャケ写神経衰弱",
+      "category": "推し活",
+      "sub": "とき宣",
+      "description": "ジャケ写のカードをめくって、同じ絵をそろえる神経衰弱。1人でも、2人でも、コンピューターとでも。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/concentration/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/concentration",
+      "image": "https://blue18black.github.io/concentration/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "member-color",
+      "title": "ハロプロメンカラクイズ",
+      "category": "推し活",
+      "sub": "ハロプロ",
+      "description": "ハロプロメンバーのメンバーカラーを当てるクイズで、メンバー情報は公式サイトからGitHub Actionsで毎日自動更新される。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Node.js",
+        "GitHub Actions"
+      ],
+      "pages": "https://blue18black.github.io/member-color/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/member-color",
+      "image": "images/works/member-color.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-12"
+    },
+    {
+      "repo": "bingo",
+      "title": "ビンゴ",
+      "category": "ツール",
+      "description": "75個の玉がガラガラ回って1つ転がり出てくる、3Dのビンゴ抽選機。パーティーや集まりですぐ使えます。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/bingo/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/bingo",
+      "image": "https://blue18black.github.io/bingo/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "Rubik-s-Cube",
+      "title": "ルービックキューブ",
+      "category": "ゲーム",
+      "description": "指の動きに面がついてくる、手触りのあるルービックキューブ。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Rubik-s-Cube/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Rubik-s-Cube",
+      "image": "https://blue18black.github.io/Rubik-s-Cube/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 2,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "CD-wakero",
+      "title": "CDを分けろ！",
+      "category": "推し活",
+      "sub": "ハロプロ",
+      "description": "ジャケ写を見て、正しいグループの陣地へCDを運ぶ仕分けゲーム。まちがえると爆発!",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/CD-wakero/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/CD-wakero",
+      "image": "https://blue18black.github.io/CD-wakero/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "goods-line",
+      "title": "グッズ列判定ゲーム",
+      "category": "推し活",
+      "sub": "その他",
+      "description": "ライブ会場のグッズ売り場を歩いて、左右どちらの列が早く進むかを見抜く3Dゲーム。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/goods-line/",
+      "cloudflare": "https://goods-line.pages.dev/",
+      "github": "https://github.com/blue18black/goods-line",
+      "image": "https://goods-line.pages.dev/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "jakesya-quiz",
+      "title": "ジャケ写クイズ",
+      "category": "推し活",
+      "sub": "とき宣",
+      "description": "超ときめき♡宣伝部のジャケ写を見て、曲名を4つから選んで当てるクイズ。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/jakesya-quiz/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/jakesya-quiz",
+      "image": "https://blue18black.github.io/jakesya-quiz/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "multifunction-calculator",
+      "title": "多機能電卓",
+      "category": "ツール",
+      "description": "進数変換・方程式・素因数分解・GCD/LCM・連立方程式・ローン・統計など面倒な計算をまとめた計算ツール「CalcPro」。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/multifunction-calculator/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/multifunction-calculator",
+      "image": "images/works/multifunction-calculator.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-06-30"
+    },
+    {
+      "repo": "To-Do",
+      "title": "To Doリスト",
+      "category": "ツール",
+      "description": "To Do・買いたいもの・行きたい場所・食べたいものを優先度つきで管理するリストアプリ。",
+      "tech": [
+        "HTML/CSS/JS",
+        "localStorage"
+      ],
+      "pages": "https://blue18black.github.io/To-Do/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/To-Do",
+      "image": "images/works/To-Do.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-06-30"
+    },
+    {
+      "repo": "typing-game2",
+      "title": "ハロメンタイピングゲーム",
+      "category": "推し活",
+      "sub": "ハロプロ",
+      "description": "ハロプロメンバーの名前を打つタイピングゲームで、メンバー情報は公式サイトからGitHub Actionsで毎日自動更新される。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Node.js",
+        "GitHub Actions"
+      ],
+      "pages": "https://blue18black.github.io/typing-game2/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/typing-game2",
+      "image": "images/works/typing-game2.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-12"
+    },
+    {
+      "repo": "marksheet",
+      "title": "マークシート生成ツール",
+      "category": "ツール",
+      "description": "問題セットを作ってマークシート形式で解答練習と採点ができる学習アプリ（PWA対応、JSONで入出力可）。",
+      "tech": [
+        "HTML/CSS/JS",
+        "PWA"
+      ],
+      "pages": "https://blue18black.github.io/marksheet/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/marksheet",
+      "image": "images/works/marksheet.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-06-29"
+    },
+    {
+      "repo": "Tetris",
+      "title": "テトリス",
+      "category": "ゲーム",
+      "description": "ブラウザですぐ遊べるテトリス。スマホは、ボタンでも指でなぞっても動かせます。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Canvas"
+      ],
+      "pages": "https://blue18black.github.io/Tetris/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Tetris",
+      "image": "https://blue18black.github.io/Tetris/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 3,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "Tower-of-Hanoi",
+      "title": "ハノイの塔",
+      "category": "ゲーム",
+      "description": "木の円盤を持ち上げて、右の柱へ全部うつすパズル。",
+      "tech": [
+        "HTML/CSS/JS",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Tower-of-Hanoi/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Tower-of-Hanoi",
+      "image": "https://blue18black.github.io/Tower-of-Hanoi/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "tokisen-othello2",
+      "title": "とき宣ジャケ写オセロ",
+      "category": "推し活",
+      "sub": "とき宣",
+      "description": "好きなジャケ写をコマにして戦うオセロ。1人でも2人でも。",
+      "tech": [
+        "HTML/CSS/JS",
+        "jQuery"
+      ],
+      "pages": "https://blue18black.github.io/tokisen-othello2/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/tokisen-othello2",
+      "image": "https://blue18black.github.io/tokisen-othello2/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "junior-high-school-grade",
+      "title": "中学○年生判定",
+      "category": "推し活",
+      "sub": "えびちゅう",
+      "description": "生年月日を入れると、私立恵比寿中学と同じ算出方法で「中学○年生」かを判定するツール。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/junior-high-school-grade/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/junior-high-school-grade",
+      "image": "images/works/junior-high-school-grade.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-06-28"
+    },
+    {
+      "repo": "periodic-table",
+      "title": "周期表ゲーム",
+      "category": "学習",
+      "description": "出題される元素記号を、空の周期表の正しい位置にクリックして完成させるゲーム。",
+      "tech": [
+        "HTML/CSS/JS",
+        "jQuery"
+      ],
+      "pages": "https://blue18black.github.io/periodic-table/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/periodic-table",
+      "image": "images/works/periodic-table.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-06-27"
+    },
+    {
+      "repo": "tenji",
+      "title": "点字ゲーム",
+      "category": "学習",
+      "description": "特訓・単語・文章・数字・読むの5モードで点字を学ぶ学習ゲーム（点字オンラインの前身）。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/tenji/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/tenji",
+      "image": "images/works/tenji.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-06-26"
+    },
+    {
+      "repo": "Weighing-Dilution",
+      "title": "秤量＆希釈計算機",
+      "category": "研究",
+      "description": "試薬の秤量・希釈・共存成分補正の計算と分子量辞書を備えた試薬調製計算機。",
+      "tech": [
+        "HTML/CSS/JS"
+      ],
+      "pages": "https://blue18black.github.io/Weighing-Dilution/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Weighing-Dilution",
+      "image": "images/works/Weighing-Dilution.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 2,
+      "updated": "2026-06-22"
+    },
+    {
+      "repo": "Sudoku",
+      "title": "数独ソルバー",
+      "category": "ツール",
+      "description": "数独の盤面を入力するか、写真やカメラで読み込むと、すぐに解いて表示する数独ソルバー。画像の処理はすべて端末の中で行います。",
+      "tech": [
+        "JavaScript",
+        "OpenCV.js",
+        "TensorFlow.js"
+      ],
+      "pages": "https://blue18black.github.io/Sudoku/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Sudoku",
+      "image": "images/works/Sudoku.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-17"
+    },
+    {
+      "repo": "tokisen-face-search",
+      "title": "tokisen-face-search",
+      "category": "推し活",
+      "sub": "とき宣",
+      "description": "制作中です。",
+      "tech": [],
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/tokisen-face-search",
+      "image": "",
+      "featured": false,
+      "priority": 0,
+      "level": 1,
+      "status": "coming-soon",
+      "updated": "2026-12-14"
+    },
+    {
+      "repo": "Shogi",
+      "title": "Shogi",
+      "category": "ゲーム",
+      "description": "制作中です。",
+      "tech": [],
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Shogi",
+      "image": "",
+      "featured": false,
+      "priority": 0,
+      "level": 1,
+      "status": "coming-soon",
+      "updated": "2026-12-12"
+    },
+    {
+      "repo": "racing-game",
+      "title": "ポリゴンカート",
+      "category": "ゲーム",
+      "description": "ブラウザですぐ遊べる3Dカートレース。35台のマシンと16コース、友だちとのオンライン対戦も。",
+      "tech": [
+        "JavaScript",
+        "Three.js",
+        "PeerJS"
+      ],
+      "pages": "https://blue18black.github.io/racing-game/",
+      "cloudflare": "https://polygon-kart.pages.dev/",
+      "github": "https://github.com/blue18black/racing-game",
+      "image": "https://polygon-kart.pages.dev/img/card.jpg",
+      "featured": true,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "mister-bomber",
+      "title": "ミスターボンバー",
+      "category": "ゲーム",
+      "description": "爆弾で箱をこわし、最後の1人をめざす3Dアクション。1人でも、友だちとオンラインでも。",
+      "tech": [
+        "JavaScript",
+        "Three.js",
+        "PeerJS"
+      ],
+      "pages": "https://blue18black.github.io/mister-bomber/",
+      "cloudflare": "https://mister-bomber.pages.dev/",
+      "github": "https://github.com/blue18black/mister-bomber",
+      "image": "https://mister-bomber.pages.dev/images/share.jpg?v=4",
+      "featured": true,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-30"
+    },
+    {
+      "repo": "SUPER-NINJA-WORLD",
+      "title": "SUPER NINJA WORLD",
+      "category": "ゲーム",
+      "description": "忍者が主人公の3D横スクロールアクション。6つのコースと2体のボス。",
+      "tech": [
+        "JavaScript",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/SUPER-NINJA-WORLD/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/SUPER-NINJA-WORLD",
+      "image": "https://blue18black.github.io/SUPER-NINJA-WORLD/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "Chess",
+      "title": "チェス — 自作AIと対戦",
+      "category": "ゲーム",
+      "description": "自作のAIと、3Dの盤で対戦できるチェス。強さは5段階。AIのエンジンはRustで書いてWebAssemblyで動かしています。",
+      "tech": [
+        "Rust",
+        "WebAssembly",
+        "JavaScript",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Chess/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Chess",
+      "image": "https://blue18black.github.io/Chess/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "connect4",
+      "title": "Connect 4 — AI と対戦",
+      "category": "ゲーム",
+      "description": "自己対局だけで学習した AI と、3Dの盤で対戦できる Connect 4（四目並べ）。強さは5段階。AIはPythonでAlphaZero方式で学習させ、完全解析ソルバーで答え合わせしています。",
+      "tech": [
+        "Python",
+        "Numba",
+        "ONNX",
+        "AlphaZero",
+        "AssemblyScript",
+        "WebAssembly",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/connect4/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/connect4",
+      "image": "https://blue18black.github.io/connect4/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-30"
+    },
+    {
+      "repo": "hello-penlight",
+      "title": "メンカラチェンジ! ハロプロver.",
+      "category": "推し活",
+      "sub": "ハロプロ",
+      "description": "ステージに登場するハロプロメンバーのメンカラに、ペンライトの色を素早く合わせる3Dゲーム。",
+      "tech": [
+        "JavaScript",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/hello-penlight/",
+      "cloudflare": "https://hello-penlight.pages.dev/",
+      "github": "https://github.com/blue18black/hello-penlight",
+      "image": "https://hello-penlight.pages.dev/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    },
+    {
+      "repo": "Pac-Man",
+      "title": "PAC-MAN",
+      "category": "ゲーム",
+      "description": "立体の迷路を、真上から・本人の目線で走れるパックマン。",
+      "tech": [
+        "JavaScript",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Pac-Man/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Pac-Man",
+      "image": "https://blue18black.github.io/Pac-Man/images/share.jpg",
+      "featured": false,
+      "priority": 0,
+      "level": 4,
+      "updated": "2026-12-29"
+    }
+  ],
+  "_others_help": "「その他・旧作」に小さく並べるもの（CSV で △ にしたもの）。",
+  "others": [
+    {
+      "title": "Electrode-SEM-Composer",
+      "note": "Electrode-SEM-Picture-Composer の旧版",
+      "pages": "https://blue18black.github.io/Electrode-SEM-Composer/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Electrode-SEM-Composer"
+    },
+    {
+      "title": "Channel Labeler",
+      "note": "電極画像にチャンネル番号のラベルを付けるツール（旧版）",
+      "pages": "https://blue18black.github.io/Channel-Labeler/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Channel-Labeler"
+    },
+    {
+      "title": "電析レポート定型文ジェネレーター",
+      "note": "実験条件CSVから報告用の定型文を作る",
+      "pages": "https://blue18black.github.io/slack-for-research/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/slack-for-research"
+    },
+    {
+      "title": "マイマネキン工房",
+      "note": "マネキンに服の画像を重ねてコーデを試す",
+      "pages": "https://blue18black.github.io/outfit/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/outfit"
+    },
+    {
+      "title": "SCANTEXT（OCR）",
+      "note": "画像から日本語・英語の文字を抽出",
+      "pages": "https://blue18black.github.io/OCR/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/OCR"
+    },
+    {
+      "title": "画像編集ツール",
+      "note": "正方形化・トリミング・モザイクなど",
+      "pages": "https://blue18black.github.io/img-edit/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/img-edit"
+    },
+    {
+      "title": "とき宣顔判定",
+      "note": "画像・動画・カメラから顔を判定",
+      "pages": "https://blue18black.github.io/tokisen-lockon/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/tokisen-lockon"
+    },
+    {
+      "title": "ジャケ写オセロ（初期版）",
+      "note": "とき宣ジャケ写オセロの前身",
+      "pages": "https://blue18black.github.io/tokisen-othello/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/tokisen-othello"
+    },
+    {
+      "title": "タイピングゲーム旧版",
+      "note": "グループ別ページ構成の旧版（typing-* 17リポジトリ）",
+      "pages": "https://blue18black.github.io/typing-home/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/typing-home"
+    },
+    {
+      "title": "ロト7データ分析",
+      "note": "当せんデータの分析とバックテスト（Python）",
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/takarakuji"
+    },
+    {
+      "title": "Progate 模写",
+      "note": "HTML/CSS 学習用のページ",
+      "pages": "https://blue18black.github.io/",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/blue18black.github.io"
+    },
+    {
+      "title": "Drift-Party",
+      "note": "準備中",
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/Drift-Party"
+    },
+    {
+      "title": "onkai-checker-live",
+      "note": "準備中",
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/onkai-checker-live"
+    },
+    {
+      "title": "keiba",
+      "note": "準備中",
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/keiba"
+    }
+  ]
+}

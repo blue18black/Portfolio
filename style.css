@@ -1,0 +1,382 @@
+/* =========================================================
+   blue18black — CARD COLLECTION
+   白背景のトレーディングカード風ポートフォリオ
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ink: #1c2230;
+  --ink-2: #4a5263;
+  --ink-3: #7a8294;
+  --line: #e3e6ee;
+  --paper: #ffffff;
+  --paper-2: #f6f7fa;
+  --brand: #2346d8;
+  --brand-dark: #142e9e;
+  --radius: 14px;
+  --font: "M PLUS Rounded 1c", system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --dot: "DotGothic16", ui-monospace, monospace;
+  /* カードごとに上書きされる属性色 */
+  --c: #2346d8; --c-dark: #142e9e; --c-tint: #eef1fd;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.section { margin-top: 56px; }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark {
+  width: 26px; height: 34px; border-radius: 5px;
+  background: linear-gradient(135deg, #e5484d 0 25%, #e8890c 25% 50%, #2f9e5b 50% 75%, #2f7fe0 75%);
+  box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 2px var(--ink);
+  transform: rotate(-8deg);
+}
+.logo-text { font-weight: 800; font-size: 1.05rem; line-height: 1.1; display: flex; flex-direction: column; }
+.logo-text small { font-family: var(--dot); font-weight: 400; font-size: .68rem; letter-spacing: .12em; color: var(--ink-3); }
+.nav { display: flex; gap: 4px; }
+.nav a { text-decoration: none; font-size: .88rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; color: var(--ink-2); }
+.nav a:hover { background: var(--paper-2); color: var(--ink); }
+
+/* ---------- 見出し ---------- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.section-title { margin: 0; font-size: 1.5rem; font-weight: 800; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.dot-label {
+  font-family: var(--dot); font-weight: 400; font-size: .8rem; letter-spacing: .14em;
+  color: #fff; background: var(--ink); padding: 2px 8px; border-radius: 4px; transform: translateY(-3px);
+}
+.count { margin: 0; font-family: var(--dot); color: var(--ink-3); font-size: .9rem; }
+
+/* ---------- プレイヤーカード ---------- */
+.player-card {
+  display: grid; grid-template-columns: 380px 1fr;
+  border: 3px solid var(--ink); border-radius: 20px; overflow: hidden;
+  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--paper);
+}
+.player-side {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.22) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(160deg, #2346d8, #6a3fd0);
+  color: #fff; padding: 22px 24px;
+  /* アイコンの右に、名前・志望・GitHub を縦に並べる */
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-content: center; justify-items: start; text-align: left;
+}
+.player-side > :not(.avatar) { margin: 0; }
+.avatar {
+  grid-row: 1 / 5;
+  width: 96px; height: 96px; border-radius: 50%;
+  background: #fff; border: 4px solid #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.35);
+  display: grid; place-items: center;
+}
+.avatar span { font-family: var(--dot); font-size: 3.2rem; line-height: 1; background: linear-gradient(160deg, #2346d8, #6a3fd0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.player-label { font-family: var(--dot); letter-spacing: .3em; font-size: .7rem; opacity: .85; }
+.player-side .player-name { font-size: 1.5rem; font-weight: 800; line-height: 1.25; word-break: break-all; }
+.player-side .player-role { margin: 4px 0 10px; font-size: .82rem; font-weight: 700; background: rgba(255,255,255,.18); padding: 2px 10px; border-radius: 999px; }
+.player-main { padding: 22px 26px; display: grid; gap: 16px; align-content: center; }
+.player-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.player-stats div { border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.player-stats dt { font-family: var(--dot); font-size: .72rem; letter-spacing: .1em; color: var(--ink-3); }
+.player-stats dd { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.3; }
+.player-stats dd small { font-size: .75rem; font-weight: 700; color: var(--ink-3); margin-left: 2px; }
+.block-title { font-family: var(--dot); font-weight: 400; font-size: .8rem; letter-spacing: .12em; color: var(--ink-3); margin: 0 0 6px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font-size: .82rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: var(--paper-2); border: 1px solid var(--line); }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-size: .85rem; font-weight: 800; text-decoration: none;
+  padding: 7px 14px; border-radius: 10px; border: 2px solid var(--ink);
+  background: #fff; color: var(--ink); cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink); transition: transform .08s, box-shadow .08s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.btn:focus-visible, .filter:focus-visible, .view-toggle button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #ffbf3c; outline-offset: 2px; }
+.btn-play { background: var(--c); border-color: var(--c-dark); color: #fff; box-shadow: 0 3px 0 var(--c-dark); }
+.btn-play:hover { box-shadow: 0 4px 0 var(--c-dark); }
+.btn-play:active { box-shadow: 0 1px 0 var(--c-dark); }
+.btn-gh { background: #fff; }
+.player-side .btn-gh { border-color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.btn-disabled { font-size: .78rem; font-weight: 700; color: var(--ink-3); padding: 7px 4px; }
+
+/* ---------- ツールバー（絞り込み） ---------- */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; padding: 12px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--paper-2);
+}
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter {
+  font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink-2);
+}
+.filter .mark { color: var(--c); }
+.filter .n { font-family: var(--dot); font-size: .75rem; color: var(--ink-3); }
+.filter:hover { border-color: var(--c); }
+.filter[aria-pressed="true"] { background: var(--c); border-color: var(--c-dark); color: #fff; }
+.filter[aria-pressed="true"] .mark, .filter[aria-pressed="true"] .n { color: #fff; }
+/* 2段目（推し活の中のハロプロ・とき宣…）。ツールバーの横幅いっぱいに1段で出す */
+.subfilters { order: 3; flex: 1 1 100%; padding-top: 10px; border-top: 2px dashed var(--line); }
+.subfilters[hidden] { display: none; }
+.subfilters .filter { font-size: .8rem; padding: 3px 11px; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+select {
+  font: inherit; font-size: .85rem; font-weight: 700; color: var(--ink);
+  padding: 6px 10px; border-radius: 10px; border: 2px solid var(--line); background: #fff; cursor: pointer;
+}
+.view-toggle { display: inline-flex; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.view-toggle button { font: inherit; font-size: .82rem; font-weight: 800; border: 0; padding: 6px 12px; background: #fff; color: var(--ink); cursor: pointer; }
+.view-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* =========================================================
+   トレーディングカード
+   ========================================================= */
+.works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--paper);
+  border: 3px solid var(--c); border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--c-dark), 0 10px 24px rgba(28,34,48,.08);
+  padding: 8px; transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 6px 0 var(--c-dark), 0 18px 30px rgba(28,34,48,.12); }
+
+.card-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 8px; font-size: .75rem; }
+.card-no { font-family: var(--dot); color: var(--ink-3); letter-spacing: .05em; }
+.card-attr {
+  display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: var(--c-dark);
+  background: var(--c-tint); padding: 1px 8px; border-radius: 999px;
+}
+.card-attr .en { font-family: var(--dot); font-weight: 400; letter-spacing: .08em; }
+.rarity { margin-left: auto; color: #e9a800; letter-spacing: 1px; font-size: .8rem; white-space: nowrap; }
+.rarity .off { color: #dcdfe6; }
+
+.card-art {
+  position: relative; aspect-ratio: 1200 / 630; border-radius: 9px; overflow: hidden;
+  border: 2px solid var(--c); background: var(--c-tint);
+}
+/* 枠は 1200:630 だが、枠線のぶん中がわずかに横長になる。contain だと左右に細いすき間が出るので、枠いっぱいに広げる（切れるのは1%ほど） */
+.card-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 絵を押すと全画面で見られる */
+.art-zoom { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.art-zoom:focus-visible { outline: 3px solid #ffbf3c; outline-offset: -3px; }
+
+/* スクショが無いときのプレースホルダー */
+.ph {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 12px, color-mix(in srgb, var(--c) 9%, transparent) 12px 24px),
+    radial-gradient(circle at 30% 20%, #fff 0, transparent 60%),
+    var(--c-tint);
+}
+.ph-mark { font-size: 2.6rem; line-height: 1; color: var(--c); opacity: .9; }
+.ph-title { font-weight: 800; font-size: .95rem; color: var(--c-dark); padding: 0 12px; margin-top: 4px; line-height: 1.3;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ph-tag { position: absolute; right: 6px; bottom: 5px; font-family: var(--dot); font-size: .62rem; letter-spacing: .1em; color: var(--c-dark); opacity: .6; }
+.ph-inner { display: grid; justify-items: center; }
+
+.stamp {
+  position: absolute; top: 10px; left: -4px; z-index: 2;
+  font-family: var(--dot); font-size: .72rem; letter-spacing: .12em;
+  background: var(--ink); color: #fff; padding: 2px 10px 2px 8px; border-radius: 0 6px 6px 0;
+}
+
+.card-body { display: flex; flex-direction: column; gap: 8px; padding: 10px 4px 2px; flex: 1; }
+.card-title { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+/* 推し活のグループ（ハロプロ・とき宣…）の札 */
+.card-sub {
+  display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; vertical-align: 2px;
+  font-size: .68rem; font-weight: 800; line-height: 1.5; white-space: nowrap;
+  color: var(--c-dark); background: var(--c-tint); border: 1px solid var(--c);
+}
+.card-desc { margin: 0; font-size: .85rem; color: var(--ink-2); line-height: 1.65; flex: 1; }
+.tech { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.tech li { font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 5px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-2); }
+.card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 4px 2px; }
+.card-actions .btn { flex: 1 1 auto; font-size: .8rem; padding: 7px 10px; }
+.card-actions .btn-gh { flex: 0 0 auto; }
+/* GitHub Pages と Cloudflare の両方があるときは、遊ぶボタン2つを1段目、リポジトリを2段目に */
+.card-actions.has-2 .btn-play { flex: 1 1 40%; }
+.card-actions.has-2 .btn-gh { flex: 1 1 100%; }
+.btn-cf { background: #fff; color: var(--c-dark); border-color: var(--c); box-shadow: 0 3px 0 var(--c); }
+.btn-cf:hover { box-shadow: 0 4px 0 var(--c); }
+.btn-cf:active { box-shadow: 0 1px 0 var(--c); }
+
+/* 制作中カード */
+.card.is-soon { border-style: dashed; box-shadow: 0 10px 24px rgba(28,34,48,.05); }
+.card.is-soon .card-art { border-style: dashed; filter: grayscale(.4); }
+
+/* ---------- 注目カード（キラ） ---------- */
+.featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.featured-grid .card { padding: 10px; border-width: 0; }
+.featured-grid .card::before {
+  /* ホロ枠 */
+  content: ""; position: absolute; inset: 0; border-radius: var(--radius); padding: 3px; pointer-events: none;
+  background: conic-gradient(from var(--holo, 0deg), #ff5f6d, #ffc371, #7cf29a, #5bc0ff, #b388ff, #ff5f6d);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: holo-spin 6s linear infinite;
+}
+@property --holo { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes holo-spin { to { --holo: 360deg; } }
+.featured-grid .card-art::after {
+  /* キラッと光る帯 */
+  content: ""; position: absolute; inset: -40%; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.75) 50%, transparent 60%);
+  transform: translateX(-60%); animation: shine 4.5s ease-in-out infinite;
+}
+@keyframes shine { 0%, 55% { transform: translateX(-60%); } 85%, 100% { transform: translateX(60%); } }
+.featured-grid .card-title { font-size: 1.25rem; }
+.featured-grid .card-desc { font-size: .9rem; }
+.featured-grid .card-head { padding: 0 0 8px; }
+
+/* =========================================================
+   一覧表示（コンパクト）
+   ========================================================= */
+.works-grid.is-list { grid-template-columns: 1fr; gap: 0; border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.works-grid.is-list .card {
+  flex-direction: row; align-items: center; gap: 14px;
+  border: 0; border-left: 6px solid var(--c); border-bottom: 1px solid var(--line); border-radius: 0;
+  box-shadow: none; padding: 10px 14px; transform: none;
+}
+.works-grid.is-list .card:last-child { border-bottom: 0; }
+.works-grid.is-list .card:hover { background: var(--paper-2); transform: none; box-shadow: none; }
+.works-grid.is-list .card-art { display: none; }
+.works-grid.is-list .card-left { flex: 0 0 auto; }
+.works-grid.is-list .card-head { padding: 0; width: 210px; flex-wrap: wrap; row-gap: 2px; }
+.works-grid.is-list .card-body { flex-direction: row; align-items: center; gap: 14px; padding: 0; min-width: 0; }
+.works-grid.is-list .card-title { flex: 0 0 200px; font-size: .95rem; }
+.works-grid.is-list .card-desc { font-size: .82rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.works-grid.is-list .tech { display: none; }
+.works-grid.is-list .card-actions { flex: 0 0 auto; padding: 0; flex-wrap: nowrap; }
+.works-grid.is-list .card-actions .btn { padding: 5px 10px; font-size: .76rem; flex: 0 0 auto; }
+.works-grid.is-list .stamp { display: none; }
+.works-grid.is-list .card.is-soon .card-title::after { content: "制作中"; white-space: nowrap; display: inline-block; font-size: .68rem; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--ink); color: #fff; vertical-align: 2px; }
+
+.empty { color: var(--ink-3); text-align: center; padding: 30px 0; }
+
+/* ---------- その他・旧作 ---------- */
+.others { border: 2px dashed var(--line); border-radius: var(--radius); padding: 4px 16px; }
+.others summary { cursor: pointer; font-weight: 800; padding: 10px 0; display: flex; align-items: center; gap: 10px; list-style: none; }
+.others summary::-webkit-details-marker { display: none; }
+.others summary::after { content: "＋"; margin-left: auto; font-weight: 800; color: var(--ink-3); }
+.others[open] summary::after { content: "－"; }
+.others summary .dot-label { transform: none; background: var(--ink-3); }
+#othersCount { font-family: var(--dot); color: var(--ink-3); font-weight: 400; font-size: .85rem; }
+.others-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 20px; }
+.others-list li { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px dotted var(--line); font-size: .85rem; }
+.others-list .o-title { font-weight: 700; }
+.others-list .o-note { color: var(--ink-3); font-size: .78rem; flex: 1; min-width: 0; }
+.others-list .o-links { display: flex; gap: 8px; white-space: nowrap; font-size: .78rem; }
+.others-list .o-links a { color: var(--brand); font-weight: 700; text-decoration: none; }
+.others-list .o-links a:hover { text-decoration: underline; }
+
+/* ---------- フッター ---------- */
+.site-footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .82rem; }
+.notice { color: #b4232a; font-weight: 700; }
+
+/* =========================================================
+   レスポンシブ（縦スクロールだけで全部見られるように）
+   ========================================================= */
+@media (max-width: 900px) {
+  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .works-grid.is-list .card-head { width: 150px; }
+  .works-grid.is-list .card-title { flex-basis: 150px; }
+}
+
+@media (max-width: 720px) {
+  .section { margin-top: 40px; }
+  .player-card { grid-template-columns: 1fr; box-shadow: 4px 4px 0 var(--ink); }
+  .player-side { flex-direction: row; flex-wrap: wrap; text-align: left; gap: 4px 14px; padding: 18px; align-items: center; }
+  .avatar { width: 64px; height: 64px; }
+  .avatar span { font-size: 2rem; }
+  .player-side > :not(.avatar) { margin: 0; }
+  .player-label { display: none; }
+  .player-side .player-name { font-size: 1.3rem; flex: 1; }
+  .player-role { order: 3; }
+  .player-side .btn-gh { order: 4; padding: 4px 12px; }
+  .player-main { padding: 18px; }
+  .player-stats dd { font-size: 1.2rem; }
+  .nav { gap: 0; }
+  .nav a { padding: 6px 7px; font-size: .78rem; white-space: nowrap; }
+  .logo-text small { display: none; }
+
+  /* カードは「絵が左・文字が右」の横長にして縦に詰める（注目カードも同じ） */
+  .works-grid, .featured-grid { grid-template-columns: 1fr; gap: 12px; }
+  .works-grid:not(.is-list) .card, .featured-grid .card {
+    display: grid; grid-template-columns: 42% minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; padding: 8px;
+  }
+  .works-grid:not(.is-list) .card-left, .featured-grid .card-left { grid-row: auto; display: flex; flex-direction: column; }
+  .works-grid:not(.is-list) .card-actions, .featured-grid .card-actions { grid-column: 1 / -1; padding: 8px 0 0; flex-wrap: nowrap; gap: 6px; }
+  .works-grid:not(.is-list) .card-actions .btn, .featured-grid .card-actions .btn { flex: 1 1 auto; min-width: 0; padding: 6px 6px; font-size: .76rem; }
+  .works-grid:not(.is-list) .card-art, .featured-grid .card-art { aspect-ratio: 1200 / 630; flex: none; min-height: 0; }
+  .works-grid:not(.is-list) .card-head, .featured-grid .card-head { flex-wrap: wrap; row-gap: 2px; padding-bottom: 6px; }
+  .works-grid:not(.is-list) .card-body, .featured-grid .card-body { padding: 0; gap: 6px; min-width: 0; }
+  .works-grid:not(.is-list) .card-title, .featured-grid .card-title { font-size: 1rem; }
+  .works-grid:not(.is-list) .card-desc, .featured-grid .card-desc { font-size: .8rem; }
+  .works-grid:not(.is-list) .ph-mark, .featured-grid .ph-mark { font-size: 1.8rem; }
+  .works-grid:not(.is-list) .ph-title, .featured-grid .ph-title { font-size: .72rem; }
+  .works-grid:not(.is-list) .ph-tag, .featured-grid .ph-tag { display: none; }
+  .card-actions .btn { padding: 6px 10px; font-size: .8rem; }
+  .card .stamp { font-size: .6rem; padding: 1px 6px; top: 6px; }
+
+  /* 一覧表示：2段に折り返す */
+  .works-grid.is-list .card { flex-wrap: wrap; gap: 4px 10px; padding: 10px 12px; }
+  .works-grid.is-list .card-left { flex: 1 1 100%; }
+  .works-grid.is-list .card-head { width: auto; }
+  .works-grid.is-list .card-body { flex-wrap: wrap; gap: 4px 10px; flex: 1 1 100%; }
+  .works-grid.is-list .card-title { flex: 1 1 auto; }
+  .works-grid.is-list .card-desc { flex: 1 1 100%; order: 3; -webkit-line-clamp: 1; }
+  .works-grid.is-list .card-actions { flex: 1 1 100%; padding-top: 2px; }
+
+  .toolbar { padding: 10px; }
+  .others-list { grid-template-columns: 1fr; }
+  .others-list li { flex-wrap: wrap; }
+}
+
+@media (max-width: 380px) {
+  .logo-text { display: none; }
+}
+
+/* ---------- 絵の全画面表示 ---------- */
+.viewer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0;
+  background: rgba(12,16,24,.94); color: #fff; cursor: zoom-out;
+}
+.viewer[open] { display: grid; place-items: center; align-content: center; gap: 12px; }
+.viewer::backdrop { background: transparent; }
+.viewer img { max-width: min(100%, 1200px); max-height: calc(100dvh - 110px); object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.viewer-title { margin: 0; font-weight: 800; font-size: 1.05rem; text-align: center; }
+.viewer-close {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%;
+  font: 800 1.4rem/1 var(--font); color: #fff; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.5); cursor: pointer;
+}
+.viewer-close:hover { background: rgba(255,255,255,.26); }
