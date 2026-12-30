@@ -58,7 +58,7 @@
   "works": [
     {
       "repo": "Othello",
-      "title": "リバーシ — AI と対戦",
+      "title": "リバーシ — 自作AIと対戦",
       "category": "ゲーム",
       "sub": "AI",
       "description": "自己対局で学習した AI と、3Dの盤で対戦できるリバーシ。強さは5段階。AIはPython（PyTorch）でAlphaZero方式で学習させ、ブラウザではWebAssemblyで動かしています。",
@@ -139,7 +139,7 @@
     },
     {
       "repo": "Tic-Tac-Toe",
-      "title": "まるばつ — 最強 AI と対戦",
+      "title": "まるばつ — 最強AIと対戦",
       "category": "ゲーム",
       "sub": "AI",
       "description": "自己対局で学習した AI と、3Dの盤で対戦できるまるばつ。強さは5段階。AIはPython（PyTorch）でAlphaZero方式で学習させ、終局でない全4,520局面で最善手を選べることを完全読みで確かめています。",
@@ -834,7 +834,7 @@
     },
     {
       "repo": "connect4",
-      "title": "Connect 4 — AI と対戦",
+      "title": "Connect 4 — 最強AIと対戦",
       "category": "ゲーム",
       "sub": "AI",
       "description": "自己対局だけで学習した AI と、3Dの盤で対戦できる Connect 4（四目並べ）。強さは5段階。AIはPythonでAlphaZero方式で学習させ、完全解析ソルバーで答え合わせしています。",
