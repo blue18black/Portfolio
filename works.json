@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "blue18black",
-    "role": "Web・クラウド系エンジニア志望",
+    "role": "",
     "skills": [
       "HTML",
       "CSS",
@@ -20,7 +20,8 @@
       "mark": "◆",
       "color": "#e5484d",
       "dark": "#b4232a",
-      "tint": "#fdeeee"
+      "tint": "#fdeeee",
+      "subs": ["AI", "再現", "オリジナル"]
     },
     {
       "id": "推し活",
@@ -45,14 +46,6 @@
       "tint": "#e9f2fd"
     },
     {
-      "id": "AI",
-      "en": "AI",
-      "mark": "◎",
-      "color": "#7c5cdb",
-      "dark": "#5536b0",
-      "tint": "#f0ebfd"
-    },
-    {
       "id": "ツール",
       "en": "TOOL",
       "mark": "✦",
@@ -67,6 +60,7 @@
       "repo": "Othello",
       "title": "リバーシ — AI と対戦",
       "category": "ゲーム",
+      "sub": "AI",
       "description": "自己対局で学習した AI と、3Dの盤で対戦できるリバーシ。強さは5段階。AIはPython（PyTorch）でAlphaZero方式で学習させ、ブラウザではWebAssemblyで動かしています。",
       "tech": [
         "Python",
@@ -89,6 +83,7 @@
       "repo": "Soken-Dash",
       "title": "蒼剣ダッシュ",
       "category": "ゲーム",
+      "sub": "オリジナル",
       "description": "光る剣を持つ青い剣士が駆け抜ける、横スクロール・ランゲーム。",
       "tech": [
         "JavaScript",
@@ -146,6 +141,7 @@
       "repo": "Tic-Tac-Toe",
       "title": "まるばつ — 最強 AI と対戦",
       "category": "ゲーム",
+      "sub": "AI",
       "description": "自己対局で学習した AI と、3Dの盤で対戦できるまるばつ。強さは5段階。AIはPython（PyTorch）でAlphaZero方式で学習させ、終局でない全4,520局面で最善手を選べることを完全読みで確かめています。",
       "tech": [
         "Python",
@@ -223,6 +219,7 @@
       "repo": "lyrics-quiz",
       "title": "歌詞クイズ",
       "category": "ゲーム",
+      "sub": "オリジナル",
       "description": "アーティスト名を入れると、歌詞の一部から曲名を当てるクイズを出題するFlask製のWebアプリ。",
       "tech": [
         "Python",
@@ -244,6 +241,7 @@
       "repo": "introdon",
       "title": "イントロドン",
       "category": "ゲーム",
+      "sub": "オリジナル",
       "description": "アーティストの曲のイントロを0.5〜3秒だけ聞いて曲名を当てる、イントロクイズのFlask製Webアプリ。",
       "tech": [
         "Python",
@@ -430,6 +428,7 @@
       "repo": "Rubik-s-Cube",
       "title": "ルービックキューブ",
       "category": "ゲーム",
+      "sub": "再現",
       "description": "指の動きに面がついてくる、手触りのあるルービックキューブ。",
       "tech": [
         "HTML/CSS/JS",
@@ -577,6 +576,7 @@
       "repo": "Tetris",
       "title": "テトリス",
       "category": "ゲーム",
+      "sub": "再現",
       "description": "ブラウザですぐ遊べるテトリス。スマホは、ボタンでも指でなぞっても動かせます。",
       "tech": [
         "HTML/CSS/JS",
@@ -595,6 +595,7 @@
       "repo": "Tower-of-Hanoi",
       "title": "ハノイの塔",
       "category": "ゲーム",
+      "sub": "再現",
       "description": "木の円盤を持ち上げて、右の柱へ全部うつすパズル。",
       "tech": [
         "HTML/CSS/JS",
@@ -738,6 +739,7 @@
       "repo": "Shogi",
       "title": "Shogi",
       "category": "ゲーム",
+      "sub": "AI",
       "description": "制作中です。",
       "tech": [],
       "pages": "",
@@ -754,6 +756,7 @@
       "repo": "racing-game",
       "title": "ポリゴンカート",
       "category": "ゲーム",
+      "sub": "オリジナル",
       "description": "ブラウザですぐ遊べる3Dカートレース。35台のマシンと16コース、友だちとのオンライン対戦も。",
       "tech": [
         "JavaScript",
@@ -773,6 +776,7 @@
       "repo": "mister-bomber",
       "title": "ミスターボンバー",
       "category": "ゲーム",
+      "sub": "オリジナル",
       "description": "爆弾で箱をこわし、最後の1人をめざす3Dアクション。1人でも、友だちとオンラインでも。",
       "tech": [
         "JavaScript",
@@ -792,6 +796,7 @@
       "repo": "SUPER-NINJA-WORLD",
       "title": "SUPER NINJA WORLD",
       "category": "ゲーム",
+      "sub": "オリジナル",
       "description": "忍者が主人公の3D横スクロールアクション。6つのコースと2体のボス。",
       "tech": [
         "JavaScript",
@@ -810,6 +815,7 @@
       "repo": "Chess",
       "title": "チェス — 自作AIと対戦",
       "category": "ゲーム",
+      "sub": "AI",
       "description": "自作のAIと、3Dの盤で対戦できるチェス。強さは5段階。AIのエンジンはRustで書いてWebAssemblyで動かしています。",
       "tech": [
         "Rust",
@@ -830,6 +836,7 @@
       "repo": "connect4",
       "title": "Connect 4 — AI と対戦",
       "category": "ゲーム",
+      "sub": "AI",
       "description": "自己対局だけで学習した AI と、3Dの盤で対戦できる Connect 4（四目並べ）。強さは5段階。AIはPythonでAlphaZero方式で学習させ、完全解析ソルバーで答え合わせしています。",
       "tech": [
         "Python",
@@ -872,6 +879,7 @@
       "repo": "Pac-Man",
       "title": "PAC-MAN",
       "category": "ゲーム",
+      "sub": "再現",
       "description": "立体の迷路を、真上から・本人の目線で走れるパックマン。",
       "tech": [
         "JavaScript",

@@ -77,6 +77,7 @@
     const works = state.data.works;
     if (p.name) { $("#pName").textContent = p.name; }
     $("#pRole").textContent = p.role || "";
+    $("#pRole").hidden = !p.role; // 空のときは、ふちの丸も出さない
     if (p.github) $("#pGithub").href = p.github;
     $("#pSkills").replaceChildren(...(p.skills || []).map((t) => h("li", { text: t })));
 
