@@ -369,6 +369,22 @@ select {
   .logo-text { display: none; }
 }
 
+/* ---------- カードを大きく表示 ---------- */
+.works-grid .card, .featured-grid .card, .works-grid .art-zoom, .featured-grid .art-zoom { cursor: pointer; }
+.card:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.card-view { width: min(640px, calc(100vw - 24px)); max-width: none; max-height: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.card-view::backdrop { background: rgba(12,16,24,.72); backdrop-filter: blur(3px); }
+.card-view-body { max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; padding: 4px 4px 12px; }
+.card-view .card { cursor: default; transform: none !important; animation: card-pop .18s ease-out; }
+@keyframes card-pop { from { transform: scale(.94); opacity: 0; } }
+.card-view .card-title { font-size: 1.45rem; }
+.card-view .card-sub { font-size: .8rem; }
+.card-view .card-desc { font-size: 1rem; line-height: 1.8; }
+.card-view .tech li { font-size: .8rem; padding: 2px 9px; }
+.card-view .card-actions .btn { font-size: .95rem; padding: 10px 12px; }
+.card-view .art-zoom { cursor: zoom-in; }
+.card-view .viewer-close { position: fixed; z-index: 2; }
+
 /* ---------- 絵の全画面表示 ---------- */
 .viewer {
   width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0;

@@ -178,8 +178,10 @@
   addEventListener("resize", () => { tallWidth = 0; fitRows(); });
   document.fonts?.ready.then(() => { tallWidth = 0; fitRows(); });
 
+  const cardData = new Map(); // カードの番号 → 作品。押したカードを大きく出すときに使う
   function card(w, big) {
     const c = w.cat;
+    cardData.set(w.no, w);
     const style = { "--c": c.color, "--c-dark": c.dark, "--c-tint": c.tint };
     const rarity = h("span", { class: "rarity", title: `完成度 ${w.level} / 4`, "aria-label": `完成度 ${w.level} / 4` },
       [ "★".repeat(w.level), h("span", { class: "off", text: "★".repeat(4 - w.level) }) ]);
@@ -208,7 +210,7 @@
       w.github ? link("btn-gh", w.github, "リポジトリ", "リポジトリ") : null,
     ]);
 
-    return h("article", { class: "card" + (w.soon ? " is-soon" : "") + (big ? " is-featured" : ""), style }, [
+    return h("article", { class: "card" + (w.soon ? " is-soon" : "") + (big ? " is-featured" : ""), style, "data-no": w.no, tabindex: "0", "aria-haspopup": "dialog" }, [
       h("div", { class: "card-left" }, [
         h("div", { class: "card-head" }, [
           h("span", { class: "card-no", text: "No." + String(w.no).padStart(3, "0") }),
@@ -246,16 +248,36 @@
   // 操作
   // ---------------------------------------------------------
   function bindControls() {
-    // 絵を押すと全画面で見る。どこを押しても・Esc でも閉じる
+    // カードを押すと、そのカードを画面の真ん中に大きく出す(説明は途中で切らずに全部)。
+    // 大きいカードの絵を押すと、絵だけを全画面で見る。ボタン(リンク)は押せばそのまま開く
     const viewer = $("#viewer"), vImg = $("#viewerImg"), vTitle = $("#viewerTitle");
+    const cv = $("#cardView"), cvBody = $("#cardViewBody");
+    const openCard = (el) => {
+      const w = cardData.get(+el.dataset.no);
+      if (!w || !cv.showModal) return;
+      cvBody.replaceChildren(card(w, true));
+      cv.showModal();
+      cvBody.scrollTop = 0;
+    };
     document.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const inView = e.target.closest("#cardView");
       const z = e.target.closest(".art-zoom");
-      if (!z || !viewer.showModal) return;
-      vImg.src = z.dataset.src;
-      vImg.alt = `${z.dataset.title} の画面`;
-      vTitle.textContent = z.dataset.title;
-      viewer.showModal();
+      if (z && inView && viewer.showModal) {
+        vImg.src = z.dataset.src;
+        vImg.alt = `${z.dataset.title} の画面`;
+        vTitle.textContent = z.dataset.title;
+        viewer.showModal();
+        return;
+      }
+      const c = e.target.closest(".card[data-no]");
+      if (c && !inView) openCard(c);
     });
+    document.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".card[data-no]") && !e.target.closest("#cardView")) { e.preventDefault(); openCard(e.target); }
+    });
+    cv.addEventListener("click", (e) => { if (e.target === cv || e.target.closest(".viewer-close")) cv.close(); }); // カードの外か × で閉じる
+    cv.addEventListener("close", () => cvBody.replaceChildren());
     viewer.addEventListener("click", () => viewer.close());
     viewer.addEventListener("close", () => { vImg.removeAttribute("src"); });
 
