@@ -719,23 +719,6 @@
       "updated": "2026-12-17"
     },
     {
-      "repo": "tokisen-face-search",
-      "title": "tokisen-face-search",
-      "category": "推し活",
-      "sub": "とき宣",
-      "description": "制作中です。",
-      "tech": [],
-      "pages": "",
-      "cloudflare": "",
-      "github": "https://github.com/blue18black/tokisen-face-search",
-      "image": "",
-      "featured": false,
-      "priority": 0,
-      "level": 1,
-      "status": "coming-soon",
-      "updated": "2026-12-14"
-    },
-    {
       "repo": "Shogi",
       "title": "将棋 — 自作AIと対戦",
       "category": "ゲーム",
@@ -951,6 +934,13 @@
       "pages": "https://blue18black.github.io/tokisen-lockon/",
       "cloudflare": "",
       "github": "https://github.com/blue18black/tokisen-lockon"
+    },
+    {
+      "title": "ロックオン！とき宣フェイスサーチ",
+      "note": "とき宣のメンバーを顔で判定（個人利用のため公開なし）",
+      "pages": "",
+      "cloudflare": "",
+      "github": "https://github.com/blue18black/tokisen-face-search"
     },
     {
       "title": "ジャケ写オセロ（初期版）",
