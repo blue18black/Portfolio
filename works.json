@@ -737,20 +737,26 @@
     },
     {
       "repo": "Shogi",
-      "title": "Shogi",
+      "title": "将棋 — 自作AIと対戦",
       "category": "ゲーム",
       "sub": "AI",
-      "description": "制作中です。",
-      "tech": [],
-      "pages": "",
+      "description": "自分で学習させたAIと、3Dの盤で対戦できる将棋。強さは5段階。AIはPython（PyTorch）で、強いコンピュータ同士の棋譜で学んでから自己対局で強くし、ブラウザではONNXで動かしています（WebGPUが使えればGPUで計算）。",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "AlphaZero",
+        "ONNX",
+        "JavaScript",
+        "Three.js"
+      ],
+      "pages": "https://blue18black.github.io/Shogi/",
       "cloudflare": "",
       "github": "https://github.com/blue18black/Shogi",
-      "image": "",
+      "image": "https://blue18black.github.io/Shogi/images/share.jpg",
       "featured": false,
       "priority": 0,
-      "level": 1,
-      "status": "coming-soon",
-      "updated": "2026-12-12"
+      "level": 4,
+      "updated": "2026-12-31"
     },
     {
       "repo": "racing-game",
